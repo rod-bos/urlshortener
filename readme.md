@@ -67,10 +67,9 @@ npm start
 
 ## TODO
 
-- [ ] Refactor backend (separate routes, controllers, move DB config)
-- [ ] Refactor frontend (split into components, better state management)
+- [DONE] Refactor backend (separate routes, controllers, move DB config)
+- [ ] Handle short code collisions with retry logic
 - [ ] Deploy somewhere (Railway for backend, Vercel for frontend)
-- [ ] Add custom short code option
 - [ ] Implement link expiration
 
 That's it.

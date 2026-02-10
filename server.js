@@ -28,9 +28,12 @@ app.use(express.json());
 app.use(cors());
 
 app.post('/api/shorten', (req, res) => {
-    console.log(req.body);  
-    const { original_url } = req.body;
+    let { original_url } = req.body;
 
+    // Add http:// if no protocol
+    if (!original_url.startsWith('http://') && !original_url.startsWith('https://')) {
+        original_url = 'https://' + original_url;
+    }
     const short_code = generateShortCode();
     
     // Saving short code and original URL to the database

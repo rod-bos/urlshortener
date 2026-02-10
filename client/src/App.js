@@ -26,6 +26,13 @@ function App() {
             headers: { 'Content-Type': 'application/json' },
         }) 
         const data = await response.json();
+
+    // Check if it's an error
+    if (data.error) {
+        alert("Error retrieving URL stats: wrong shortcode");
+        setStats(null); // Clear stats
+        return;
+    }
         setStats(data);
     };
 
@@ -36,10 +43,12 @@ function App() {
                 <input type="text" name="original_url" id="original_url" placeholder="Original URL" required/>
                 <button type="submit">Submit</button>
             </form>
-            <div className="result">
-                <p>Short URL:</p>
-                <a href={shortUrl} target="_blank" rel="noopener noreferrer">{shortUrl}</a>
-            </div>
+            {shortUrl && (
+                <div className="result">
+                    <p>Short URL:</p>
+                    <a href={shortUrl} target="_blank" rel="noopener noreferrer">{shortUrl}</a>
+                </div>
+            )}
             <div className="stats-section">
               <h2>Check URL Stats</h2>
               <form onSubmit = {handleStatsSubmit} id="stats" className="form">
